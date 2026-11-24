@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -135,13 +134,13 @@ function drawMap(){
  const svg=$('#radar'),C=160;let h='';
  const withD=shelters.map((s,i)=>({...s,i,d:me?dist(me,s):null}));
  const max=Math.max(300,...withD.filter(s=>s.d!=null).map(s=>s.d))*1.15;
- [1,.66,.33].forEach(f=>h+=`<circle cx="${C}" cy="${C}" r="${130*f}" fill="none" stroke="currentColor" opacity=".18"/>`);
- h+=`<text x="${C}" y="${C-134}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">北</text>`;
+
+ if(me)h+=`<text x="${C}" y="${C-134}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">北</text>`;
  if(me){withD.forEach(s=>{const r=Math.PI/180,dx=(s.lng-me.lng)*Math.cos(me.lat*r),dy=s.lat-me.lat,n=Math.hypot(dx,dy)||1;
   const rad=Math.min(130,s.d/max*130),x=C+dx/n*rad,y=C-dy/n*rad;
   h+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#f2a900" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="9" fill="#1d7f8c"/><text x="${x}" y="${y-14}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${esc(s.name)}</text>`});
   h+=`<circle cx="${C}" cy="${C}" r="9" fill="#c62828"/><text x="${C}" y="${C+26}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">いまここ</text>`;
- }else h+=`<text x="${C}" y="${C}" text-anchor="middle" font-size="15" fill="currentColor">位置情報を取得してください</text>`;
+ }
  if(svg){svg.innerHTML=h;svg.style.color=getComputedStyle(document.body).color}
  $('#list').innerHTML=withD.sort((a,b)=>(a.d??0)-(b.d??0)).map(s=>`<div class="sh"><div><b>${esc(s.name)}</b><small>${s.d!=null?'約'+fmtD(s.d)+'・徒歩 約'+mins(s.d)+'分':'距離は現在地の取得後に表示'}</small></div><div style="display:flex;gap:6px"><a href="${mapsDir(s)}" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">道順</a><button data-i="${s.i}" aria-label="${esc(s.name)}を削除">削除</button></div></div>`).join('')||'<p class="note">避難所はまだ登録されていません。</p>';
  $('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{shelters.splice(+b.dataset.i,1);store.set('bt_sh',shelters);drawMap()});
