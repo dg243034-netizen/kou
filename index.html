@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -5,49 +6,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Best Tomorrow</title>
 <style>
-:root{--bg:#f6f8f9;--card:#fff;--ink:#12304a;--sub:#4a6272;--sea:#1d7f8c;--sun:#f2a900;--red:#c62828;--line:#cfd9df;
+:root{--bgimg:radial-gradient(circle at 8% 6%,rgba(255,200,61,.65),transparent 40%),radial-gradient(circle at 95% 20%,rgba(47,111,208,.40),transparent 42%),radial-gradient(circle at 10% 70%,rgba(255,107,107,.35),transparent 45%),radial-gradient(circle at 92% 90%,rgba(47,181,154,.55),transparent 45%);--bg:#e1f3f6;--card:#fff;--ink:#12304a;--sub:#4a6272;--sea:#1d7f8c;--sun:#f2a900;--red:#c62828;--line:#cfd9df;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b26;--card:#16293a;--ink:#eef4f7;--sub:#a9bcc8;--sea:#5cc2cf;--sun:#ffc83d;--red:#ff6b6b;--line:#2b4256}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bgimg:radial-gradient(circle at 8% 6%,rgba(255,200,61,.22),transparent 40%),radial-gradient(circle at 95% 20%,rgba(47,111,208,.30),transparent 42%),radial-gradient(circle at 10% 70%,rgba(255,107,107,.18),transparent 45%),radial-gradient(circle at 92% 90%,rgba(47,181,154,.28),transparent 45%);--bg:#0e1b26;--card:#16293a;--ink:#eef4f7;--sub:#a9bcc8;--sea:#5cc2cf;--sun:#ffc83d;--red:#ff6b6b;--line:#2b4256}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+body{margin:0;background:var(--bgimg),var(--bg);background-attachment:fixed;color:var(--ink);font:18px/1.7 "Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
 header{padding:18px 18px 8px;max-width:720px;margin:auto}
-h1{font-size:28px;margin:0;letter-spacing:.02em}
+h1{font-size:28px;margin:0;letter-spacing:.02em;color:var(--sea)}
 header p{margin:0;color:var(--sub);font-size:16px}
-nav{display:flex;gap:6px;max-width:720px;margin:8px auto;padding:0 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+nav{display:flex;gap:6px;max-width:720px;margin:8px auto;padding:0 12px;position:sticky;top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);z-index:5}
 nav button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:12px 4px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px}
-nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav button[aria-selected=true]{background:linear-gradient(135deg,var(--sea),#2f6fd0);color:#fff;border-color:transparent}
 main{max-width:720px;margin:auto;padding:8px 12px 60px}
 section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-h2{font-size:22px;margin:0 0 8px}
-button.big,a.big{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:19px;padding:15px;border:0;border-radius:12px;background:var(--sea);color:#fff;margin:8px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;border-left:6px solid var(--sea);padding:16px;margin:12px 0}
+h2{font-size:22px;margin:0 0 8px;color:var(--sea)}
+button.big,a.big{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:700;font-size:19px;padding:15px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--sea),#2f6fd0);color:#fff;margin:8px 0}
 button.alt,a.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 button.red{background:var(--red)}
-input,select{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
+input,select,textarea{font:inherit;width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 10px}
 label{font-weight:700;font-size:16px}
 .sh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
 .sh small{color:var(--sub);display:block}
 .sh button{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--sub);border-radius:8px;padding:6px 10px}
 .banner{border-radius:14px;padding:18px;background:var(--red);color:#fff;font-size:24px;font-weight:700;line-height:1.5}
 .note{font-size:14px;color:var(--sub)}
-svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
-.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.row input{width:28px;height:28px;margin:0}
-.row.done span{text-decoration:line-through;color:var(--sub)}
 .bd{display:inline-block;font-size:14px;font-weight:700;padding:2px 8px;border-radius:8px;margin:2px 4px 2px 0;border:1px solid var(--line)}
 .bd.o{background:var(--sea);color:#fff;border-color:var(--sea)}.bd.p{border-color:var(--sun);color:var(--ink)}.bd.x{color:var(--sub);text-decoration:line-through}
 .lk{display:flex;gap:8px;margin-top:6px}.lk a{flex:1;text-align:center;text-decoration:none;font-weight:700;padding:10px;border-radius:10px;border:2px solid var(--sea);color:var(--sea)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-weight:400;font-size:18px}
+.row input{width:28px;height:28px;margin:0;flex:none}
+.row input[type=text]{width:auto;height:auto;flex:1;min-width:0;margin:0}
+.row.done span{text-decoration:line-through;color:var(--sub)}
+#title{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 85% 12%,rgba(255,200,61,.6),transparent 42%),radial-gradient(circle at 10% 90%,rgba(255,107,107,.35),transparent 45%),linear-gradient(160deg,#1b2f6b 0%,#1d7f8c 55%,#2fb59a 100%);color:#fff;transition:opacity .4s}
+#title.out{opacity:0;pointer-events:none}
+#title .ic{font-size:72px;line-height:1}
+#title h1{color:#fff;font-size:40px;margin:12px 0 4px;letter-spacing:.06em}
+#title p{margin:0 0 32px;font-size:17px;opacity:.9}
+#title button{font:inherit;font-weight:700;font-size:22px;padding:16px 56px;border:0;border-radius:999px;background:#f2a900;color:#12304a}
+#title .note{margin-top:28px;color:#fff;opacity:.75;max-width:420px}
 #net{display:none;max-width:720px;margin:6px auto;padding:10px 14px;border-radius:10px;background:var(--sun);color:#12304a;font-size:15px;font-weight:700}
 #net.on{display:block}
 </style>
 </head>
 <body>
+<div id="title" role="dialog" aria-label="タイトル">
+<div class="ic" aria-hidden="true">🌊</div>
+<h1>Best Tomorrow</h1>
+<p>明るい未来のために私たちができること<br>（大阪市内版）</p>
+<button id="start">はじめる</button>
+<p class="note">避難所を決めておくことが、いざというときの安全につながります。</p>
+</div>
 <header><h1>Best Tomorrow</h1><p>明るい未来のために私たちができること（大阪市内版）</p></header>
 <div id="net" role="status">オフラインです。距離・徒歩時間・避難案内・避難場所一覧は使えます。Googleマップのリンクは通信が戻るまで開けません。</div>
 <nav role="tablist">
 <button role="tab" data-t="map" aria-selected="true">ピンチマップ</button>
 <button role="tab" data-t="ann" aria-selected="false">災害アナウンサー</button>
+<button role="tab" data-t="kit" aria-selected="false">持ち出し品</button>
 </nav>
 <main>
 
@@ -69,6 +85,10 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px
 <label for="spd">歩く速さ（避難にかかる時間の計算に使います）</label>
 <select id="spd"><option value="60">ふつうに歩ける</option><option value="40">ゆっくり歩く</option><option value="25">杖や手すりが必要</option></select>
 </div>
+<div class="card"><h2>津波避難ビルのメモ</h2>
+<label for="memo">近くの津波避難ビルの名前や場所</label>
+<textarea id="memo" rows="4" placeholder="例：〇〇ビル（駅前・屋上まで階段で8階）"></textarea>
+<p class="note">ここに書いた内容は、災害アナウンサーで避難先の候補と一緒に表示・読み上げされます。この端末の中だけに保存されます。</p></div>
 <div class="card"><h2>避難場所一覧（広域避難場所・大阪市）</h2>
 <button class="big" id="loc2">現在地から近い順に並べる</button><p id="locmsg" class="note">現在地を取得すると、近い順に表示します。</p>
 <label for="ward">お住まいの区</label><select id="ward"></select>
@@ -86,6 +106,18 @@ svg{width:100%;height:auto;display:block;background:var(--bg);border-radius:12px
 <div class="card"><a class="big alt" href="https://www.jma.go.jp/bosai/map.html" target="_blank" rel="noopener">気象庁の防災情報を開く</a></div>
 </section>
 
+<section id="kit">
+<div class="card">
+<h2>持ち出し品・備蓄チェック</h2>
+<p class="note">非常用持ち出し袋と家の備蓄を、そろっているか確かめましょう。チェックはこの端末に保存されます。</p>
+<button class="big alt" id="kitedit">項目を編集する（追加・削除・名前変更）</button>
+<p id="kitprog" style="margin:4px 0;font-weight:700"></p>
+<div style="height:12px;border-radius:6px;background:var(--line);overflow:hidden"><div id="kitbar" style="height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--sea));transition:width .3s"></div></div>
+</div>
+<div id="kitlist"></div>
+<div class="card" id="kitgrp" style="display:none"><label for="gname">グループを追加</label><input id="gname" placeholder="例：ペット用品"><button class="big" id="gadd">グループを追加</button><button class="big alt" id="kitdef">初期の項目に戻す</button><p class="note">項目名は、書き換えると自動で保存されます。</p></div>
+<div class="card"><button class="big alt" id="kitreset">チェックをすべてはずす</button><p class="note">量や内容は、家族の人数や持病に合わせて見直してください。半年に一度、食品や薬の期限も確認しましょう。</p></div>
+</section>
 </main>
 
 <script>
@@ -131,31 +163,26 @@ $('#addman').onclick=()=>{const a=parseFloat($('#slat').value),b=parseFloat($('#
  addShelter(a,b);$('#slat').value=$('#slng').value=''};
 
 function drawMap(){
- const svg=$('#radar'),C=160;let h='';
  const withD=shelters.map((s,i)=>({...s,i,d:me?dist(me,s):null}));
- const max=Math.max(300,...withD.filter(s=>s.d!=null).map(s=>s.d))*1.15;
-
- if(me)h+=`<text x="${C}" y="${C-134}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">北</text>`;
- if(me){withD.forEach(s=>{const r=Math.PI/180,dx=(s.lng-me.lng)*Math.cos(me.lat*r),dy=s.lat-me.lat,n=Math.hypot(dx,dy)||1;
-  const rad=Math.min(130,s.d/max*130),x=C+dx/n*rad,y=C-dy/n*rad;
-  h+=`<line x1="${C}" y1="${C}" x2="${x}" y2="${y}" stroke="#f2a900" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="9" fill="#1d7f8c"/><text x="${x}" y="${y-14}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${esc(s.name)}</text>`});
-  h+=`<circle cx="${C}" cy="${C}" r="9" fill="#c62828"/><text x="${C}" y="${C+26}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">いまここ</text>`;
- }
- if(svg){svg.innerHTML=h;svg.style.color=getComputedStyle(document.body).color}
  $('#list').innerHTML=withD.sort((a,b)=>(a.d??0)-(b.d??0)).map(s=>`<div class="sh"><div><b>${esc(s.name)}</b><small>${s.d!=null?'約'+fmtD(s.d)+'・徒歩 約'+mins(s.d)+'分':'距離は現在地の取得後に表示'}</small></div><div style="display:flex;gap:6px"><a href="${mapsDir(s)}" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">道順</a><button data-i="${s.i}" aria-label="${esc(s.name)}を削除">削除</button></div></div>`).join('')||'<p class="note">避難所はまだ登録されていません。</p>';
  $('#list').querySelectorAll('button').forEach(b=>b.onclick=()=>{shelters.splice(+b.dataset.i,1);store.set('bt_sh',shelters);drawMap()});
 }
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
+function dirName(a,b){const r=Math.PI/180,dx=(b.lng-a.lng)*Math.cos(a.lat*r),dy=b.lat-a.lat;const deg=(Math.atan2(dx,dy)/r+360)%360;return ['北','北東','東','南東','南','南西','西','北西'][Math.round(deg/45)%8]+'の方角'}
+function memoHtml(){const m=store.get('bt_memo','').trim();return m?`<div class="card"><h2>津波避難ビルのメモ</h2><div style="white-space:pre-wrap">${esc(m)}</div></div>`:''}
+$('#memo').value=store.get('bt_memo','');$('#memo').oninput=()=>store.set('bt_memo',$('#memo').value);
+
 /* 災害アナウンサー（訓練） */
 $('#drill').onclick=()=>{
  const go=()=>{
-  const near=shelters.map(s=>({...s,d:me?dist(me,s):null})).filter(s=>s.d!=null).sort((a,b)=>a.d-b.d)[0];
+  const top=shelters.map(s=>({...s,d:me?dist(me,s):null})).filter(s=>s.d!=null).sort((a,b)=>a.d-b.d).slice(0,3);const near=top[0];
   let msg='津波のおそれがあります。すぐに高い場所へ避難してください。';
   let extra='';
-  if(near){const t=mins(near.d);extra=`最も近い避難所は「${near.name}」、約${fmtD(near.d)}、徒歩約${t}分です。いますぐ出発してください。遠い場合は、近くの高い建物にも上がってください。`}
+  if(near){extra=top.map((s,i)=>`第${i+1}候補、${s.name}、${dirName(me,s)}、約${fmtD(s.d)}、徒歩約${mins(s.d)}分。`).join('')+'道がふさがれていたり、浸水していたりしたら、次の候補へ向かってください。遠い場合は、近くの高い建物にも上がってください。'}
   else extra='避難所が未登録、または現在地が未取得です。「ピンチマップ」で設定しておきましょう。';
-  $('#annout').innerHTML=`<div class="banner">${esc(msg)}</div><div class="card"><b>${esc(extra)}</b>${near?`<a class="big" href="${mapsDir(near)}" target="_blank" rel="noopener">Googleマップで避難ルートを開く</a>`:''}</div>${wideHtml()}`;
+  {const m=store.get('bt_memo','').trim();if(m)extra+=' 津波避難ビルのメモ。'+m.replace(/\n/g,'。')}
+  $('#annout').innerHTML=`<div class="banner">${esc(msg)}</div><div class="card">${near?'':`<b>${esc(extra)}</b>`}${top.map((s,i)=>`<div class="sh"><div><b>第${i+1}候補　${esc(s.name)}</b><small>${esc(dirName(me,s))}・約${fmtD(s.d)}・徒歩約${mins(s.d)}分</small></div><a href="${mapsDir(s)}" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">道順</a></div>`).join('')}${near?'<p class="note">道がふさがれていたり、浸水していたりしたら、次の候補へ向かってください。</p>':''}</div>${memoHtml()}${wideHtml()}`;
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(msg+extra);u.lang='ja-JP';u.rate=.9;speechSynthesis.speak(u)}catch(e){}
  };
  me?go():getLoc(go);
@@ -207,6 +234,27 @@ $('#ward').value=store.get('bt_ward','');
 $('#ward').onchange=()=>{store.set('bt_ward',$('#ward').value);renderSites()};
 $('#kind').onchange=renderSites;
 $('#loc2').onclick=()=>{$('#locmsg').textContent='位置情報を取得しています。許可の確認が出たら「許可」を押してください。';getLoc(()=>{$('#locmsg').textContent='現在地から近い順に並べました。距離は直線の目安です。'})};
+const KIT=[['水・食料',['飲料水（1人1日3Lが目安・3日分以上）','非常食（缶詰・アルファ米・乾パンなど）','カセットコンロ・ガスボンベ']],['医療・衛生',['常備薬・お薬手帳','保険証のコピー','携帯トイレ','マスク・消毒液・ウェットティッシュ','生理用品・おむつなど']],['情報・電源',['モバイルバッテリー・充電ケーブル','懐中電灯・ヘッドライト','携帯ラジオ・予備の電池']],['貴重品・身を守る',['現金（小銭も）','身分証・通帳などのコピー','防寒具・雨具','軍手・底の厚い靴','ホイッスル（笛）']],['家族に合わせて',['乳幼児・高齢者用品','ペット用品','メガネ・補聴器の予備']]];
+let kit=store.get('bt_kit',{});
+function defKG(){return KIT.map((g,gi)=>({g:g[0],items:g[1].map((t,i)=>({id:gi+'_'+i,t}))}))}
+let KG=store.get('bt_kitg',null)||defKG(),edit=false;
+function saveKG(){store.set('bt_kitg',KG)}
+function renderKit(f){let n=0,c=0,h='';
+ KG.forEach((g,gi)=>{h+=`<div class="card"><h2>${esc(g.g)}</h2>`+g.items.map(it=>{const id=it.id,on=!!kit[id];n++;if(on)c++;return edit?`<div class="row"><input type="text" data-ed="${id}" value="${esc(it.t)}" aria-label="項目名" style="margin:0"><button data-del="${id}" style="flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--red);border-radius:8px;padding:8px 10px">削除</button></div>`:`<label class="row${on?' done':''}"><input type="checkbox" data-id="${id}"${on?' checked':''}><span>${esc(it.t)}</span></label>`}).join('')+(edit?`<div class="row"><input type="text" id="add_${gi}" placeholder="項目を追加" style="margin:0"><button data-add="${gi}" style="flex:none;font:inherit;font-weight:700;font-size:14px;border:0;background:var(--sea);color:#fff;border-radius:8px;padding:8px 12px">追加</button></div>`:'')+'</div>'});
+ $('#kitlist').innerHTML=h;
+ $('#kitprog').textContent=n&&c===n?'すべてそろいました。お疲れさまです。':c+' / '+n+' そろっています';
+ $('#kitbar').style.width=(n?Math.round(c/n*100):0)+'%';
+ if(f){const el=document.querySelector('[data-id="'+f+'"]');if(el)el.focus()}
+}
+$('#kitlist').onchange=e=>{const t=e.target,id=t.dataset.id;if(id){kit[id]=t.checked;store.set('bt_kit',kit);renderKit(id);return}const ed=t.dataset.ed;if(ed){KG.forEach(g=>g.items.forEach(it=>{if(it.id===ed)it.t=t.value.trim()||it.t}));saveKG()}};
+$('#kitlist').onclick=e=>{const t=e.target,d=t.dataset.del,a=t.dataset.add;if(d){KG.forEach(g=>{g.items=g.items.filter(it=>it.id!==d)});delete kit[d];store.set('bt_kit',kit);saveKG();renderKit()}else if(a!==undefined){const inp=$('#add_'+a),v=inp.value.trim();if(!v){inp.focus();return}KG[+a].items.push({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v});saveKG();renderKit();const ni=$('#add_'+a);if(ni)ni.focus()}};
+$('#kitlist').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id&&e.target.id.startsWith('add_')){const b=document.querySelector('[data-add="'+e.target.id.slice(4)+'"]');if(b)b.click()}};
+$('#kitedit').onclick=()=>{edit=!edit;$('#kitedit').textContent=edit?'編集を終わる':'項目を編集する（追加・削除・名前変更）';$('#kitgrp').style.display=edit?'block':'none';renderKit()};
+$('#gadd').onclick=()=>{const v=$('#gname').value.trim();if(!v){$('#gname').focus();return}KG.push({g:v,items:[]});saveKG();$('#gname').value='';renderKit()};
+let kd=0;$('#kitdef').onclick=()=>{const b=$('#kitdef');if(!kd){b.textContent='もう一度押すと、自分で足した項目も消えます';kd=setTimeout(()=>{kd=0;b.textContent='初期の項目に戻す'},4000);return}clearTimeout(kd);kd=0;b.textContent='初期の項目に戻す';KG=defKG();kit={};store.set('bt_kit',kit);saveKG();renderKit()};
+let kr=0;$('#kitreset').onclick=()=>{const b=$('#kitreset');if(!kr){b.textContent='もう一度押すと、すべてはずします';kr=setTimeout(()=>{kr=0;b.textContent='チェックをすべてはずす'},4000);return}clearTimeout(kr);kr=0;b.textContent='チェックをすべてはずす';kit={};store.set('bt_kit',kit);renderKit()};
+renderKit();
+$('#start').onclick=()=>{const t=$('#title');t.classList.add('out');setTimeout(()=>{t.style.display='none'},400)};
 function netChk(){$('#net').classList.toggle('on',!navigator.onLine)}
 addEventListener('online',netChk);addEventListener('offline',netChk);netChk();
 renderSites();
